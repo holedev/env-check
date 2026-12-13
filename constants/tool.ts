@@ -70,7 +70,7 @@ export const _TOOL_LIST = defineToolList([
     libInfo: {
       packageName: "mongodb",
       url: "https://www.npmjs.com/package/mongodb",
-      version: "7.8.0"
+      version: "7.10.0"
     }
   },
   {
