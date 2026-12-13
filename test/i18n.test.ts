@@ -2,7 +2,7 @@ import enMessages from "@/configs/messages/en.json";
 import viMessages from "@/configs/messages/vi.json";
 
 type MessageObject = {
-  [key: string]: string | MessageObject;
+  [key: string]: string | string[] | MessageObject;
 };
 
 function getAllKeys(obj: MessageObject, prefix = ""): string[] {
@@ -10,8 +10,9 @@ function getAllKeys(obj: MessageObject, prefix = ""): string[] {
   for (const key in obj) {
     if (Object.hasOwn(obj, key)) {
       const path = prefix ? `${prefix}.${key}` : key;
-      if (typeof obj[key] === "object" && obj[key] !== null) {
-        keys = keys.concat(getAllKeys(obj[key] as MessageObject, path));
+      const value = obj[key];
+      if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+        keys = keys.concat(getAllKeys(value, path));
       } else {
         keys.push(path);
       }
